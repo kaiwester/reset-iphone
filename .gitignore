@@ -1,7 +1,7 @@
 # local build of idevicerestore
 /build/
 
-# install state (machine-specific)
+# bootstrap state (machine-specific)
 .install-state
 .new-packages
 

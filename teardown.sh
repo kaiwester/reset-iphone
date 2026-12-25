@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# Undoes install.sh: removes only the packages it added, restores usbmuxd's
+# Undoes bootstrap.sh: removes only the packages it added, restores usbmuxd's
 # previous state, deletes ./build, and offers to delete downloaded firmware.
+# Usage: ./teardown.sh [--yes]   (--yes: delete firmware without asking)
 set -euo pipefail
+
+YES=no
+[[ "${1:-}" == "--yes" || "${1:-}" == "-y" ]] && YES=yes
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 STATE="$DIR/.install-state"
@@ -27,7 +31,7 @@ if [[ -f "$STATE" ]]; then
     echo "No packages to remove."
   fi
 else
-  echo "No .install-state - skipping package removal."
+  echo "Nothing installed by bootstrap.sh - skipping package removal."
 fi
 
 if [[ -d "$DIR/build" ]]; then
@@ -40,7 +44,8 @@ fw=("$DIR"/*.ipsw "$DIR"/*.ipsw.lock "$DIR"/*_Restore "$DIR"/*.shsh* "$DIR"/shsh
 if ((${#fw[@]})); then
   echo
   echo "Firmware/logs in this folder: $(du -shc "${fw[@]}" 2>/dev/null | tail -1 | cut -f1)"
-  read -rp "Delete them? [y/N] " a
+  a=y
+  [[ $YES == yes ]] || read -rp "Delete them? [y/N] " a
   if [[ "$a" =~ ^[Yy]$ ]]; then
     sudo rm -rf -- "${fw[@]}"   # idevicerestore runs as root, so these are root-owned
     echo "Deleted."
