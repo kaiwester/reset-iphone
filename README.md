@@ -73,7 +73,7 @@ Tested on an iPhone 12 Pro (`iPhone13,3`) with iOS 27.3.1 and idevicerestore `1e
 
 1. Open an issue describing the bug or idea.
 2. Fork the repo, make the change on a branch, and open a PR whose description says `Closes #<issue>`.
-3. The `linked-issue` check must pass and the maintainer must approve it before it can merge.
+3. The `linked-issue` check must pass; then the maintainer reviews and merges it.
 
 ## License
 
