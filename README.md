@@ -67,6 +67,14 @@ Tested on an iPhone 12 Pro (`iPhone13,3`) with iOS 27.3.1 and idevicerestore `1e
 - **TSS status=94:** that iOS version is no longer signed. Delete the `.ipsw` and run again.
 - **Build failed:** see `build/build.log`.
 
+## Contributing
+
+`main` is protected, so every change goes through a pull request:
+
+1. Open an issue describing the bug or idea.
+2. Fork the repo, make the change on a branch, and open a PR whose description says `Closes #<issue>`.
+3. The `linked-issue` check must pass and the maintainer must approve it before it can merge.
+
 ## License
 
 MIT for these scripts. idevicerestore and libimobiledevice are LGPL-2.1; they are downloaded
