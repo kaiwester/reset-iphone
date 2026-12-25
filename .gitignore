@@ -1,0 +1,17 @@
+# local build of idevicerestore
+/build/
+
+# install state (machine-specific)
+.install-state
+.new-packages
+
+# firmware, blobs and logs written by idevicerestore (large; may contain device IDs)
+*.ipsw
+*.ipsw.lock
+*_Restore/
+*.shsh*
+shsh*/
+restore_*.log
+
+# stray libtool symlink sometimes left by autoreconf
+/ltmain.sh
